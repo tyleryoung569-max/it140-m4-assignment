@@ -10,20 +10,33 @@
 
 START hilow_game
 
-    # Establish a valid guessing range.
-    TODO: Obtain the lower and upper bounds.
-    TODO: Repeat as needed until the bounds satisfy the requirement.
-
-    # Establish the number the player is trying to guess.
-    TODO: Generate the required random number from the valid range.
-
-    # Play the game.
-    TODO: Obtain and validate a guess using the selected bounds.
-    TODO: Repeat the required game behavior until the correct guess.
-        TODO: Compare a valid guess and provide the required feedback.
-        TODO: Obtain and validate another guess when play continues.
-
+ PROMPT Enter the lower bound:
+SET lower = INPUT
+PROMPT Enter the upper bound:
+SET upper = INPUT
+WHILE lower >= upper DO
+    PRINT Lower bound must be less than upper bound.
+    PROMPT Enter the lower bound:
+    SET lower = INPUT
+    PROMPT Enter the upper bound:
+    SET upper = INPUT
+END WHILE
+SET secret = RANDOM number between lower and upper
+LOOP
+    PROMPT Enter your guess:
+    SET guess = INPUT
+    IF guess < lower OR guess > upper THEN
+        PRINT Guess must be between lower and upper.
+    ELSE IF guess < secret THEN
+        PRINT Too low.
+    ELSE IF guess > secret THEN
+        PRINT Too high.
+    ELSE
+        PRINT Correct!
+    END IF
+UNTIL guess = secret
+END LOOP
 END hilow_game
 
 # === References ===
-# TODO: Add references for sources you used, or delete this line if unused.
+
